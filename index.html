@@ -491,7 +491,7 @@
             </p>
 
             <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
-              <a id="acquire-cta" href="#contact-placeholder" class="inline-flex items-center justify-center gap-2 w-full sm:w-auto h-13 px-8 py-3.5 rounded-lg bg-ember-500 text-ink text-base font-semibold hover:bg-ember-400 hover:shadow-lg hover:shadow-ember-500/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-500 transition-all">
+              <a id="acquire-cta" href="#offer-form" class="inline-flex items-center justify-center gap-2 w-full sm:w-auto h-13 px-8 py-3.5 rounded-lg bg-ember-500 text-ink text-base font-semibold hover:bg-ember-400 hover:shadow-lg hover:shadow-ember-500/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-500 transition-all">
                 <i data-lucide="flame" class="w-5 h-5"></i>
                 Make an Offer
               </a>
@@ -500,12 +500,46 @@
               </a>
             </div>
 
-            <!-- Configurable contact placeholder — domain owner replaces this -->
-            <p id="contact-placeholder" class="mt-8 text-sm text-zinc-500">
-              <i data-lucide="mail" class="w-4 h-4 inline-block align-[-2px] mr-1.5 text-zinc-600"></i>
-              Contact method:
-              <span class="font-medium text-zinc-400">[Placeholder — domain owner to configure inquiry email or form here]</span>
-            </p>
+            <!-- Offer form (Formspree) -->
+            <form id="offer-form" class="mt-12 max-w-xl mx-auto text-left">
+              <div class="mb-5 text-center">
+                <p class="text-sm font-semibold text-zinc-200">Send an offer or inquiry</p>
+                <p class="mt-1 text-xs text-zinc-500">Serious inquiries only. The domain owner replies within 48 hours.</p>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="offer-name" class="block mb-1.5 text-xs font-medium text-zinc-400">Name</label>
+                  <input type="text" id="offer-name" name="name" data-fs-field autocomplete="name" required class="fs-input" placeholder="Your name" />
+                  <span data-fs-error="name" class="fs-error" aria-live="polite"></span>
+                </div>
+                <div>
+                  <label for="offer-email" class="block mb-1.5 text-xs font-medium text-zinc-400">Email</label>
+                  <input type="email" id="offer-email" name="email" data-fs-field autocomplete="email" required class="fs-input" placeholder="you@company.com" />
+                  <span data-fs-error="email" class="fs-error" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="mt-4">
+                <label for="offer-amount" class="block mb-1.5 text-xs font-medium text-zinc-400">Offer amount <span class="text-zinc-600">(optional)</span></label>
+                <input type="text" id="offer-amount" name="offer" data-fs-field inputmode="decimal" class="fs-input" placeholder="e.g. $12,000" />
+                <span data-fs-error="offer" class="fs-error" aria-live="polite"></span>
+              </div>
+
+              <div class="mt-4">
+                <label for="offer-message" class="block mb-1.5 text-xs font-medium text-zinc-400">Message</label>
+                <textarea id="offer-message" name="message" data-fs-field rows="4" class="fs-input resize-y" placeholder="Tell us about your plans for ReelFire.ai"></textarea>
+                <span data-fs-error="message" class="fs-error" aria-live="polite"></span>
+              </div>
+
+              <div data-fs-error class="fs-error mt-3 text-center" aria-live="polite"></div>
+              <div data-fs-success class="fs-success mt-3 text-center" aria-live="polite"></div>
+
+              <button type="submit" data-fs-submit-btn class="mt-6 inline-flex items-center justify-center gap-2 w-full h-12 px-8 rounded-lg bg-ember-500 text-ink text-base font-semibold hover:bg-ember-400 hover:shadow-lg hover:shadow-ember-500/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-500 transition-all">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                Send Offer
+              </button>
+            </form>
           </div>
         </div>
       </div>
@@ -526,7 +560,7 @@
 
         <p class="text-zinc-500 text-center sm:text-left">
           Premium domain available for acquisition.
-          <a href="#contact-placeholder" class="text-zinc-400 hover:text-ember-400 underline underline-offset-4 decoration-zinc-700 transition-colors">Contact<span class="sr-only"> placeholder</span></a>
+          <a href="#offer-form" class="text-zinc-400 hover:text-ember-400 underline underline-offset-4 decoration-zinc-700 transition-colors">Contact</a>
         </p>
 
         <p class="text-zinc-600">© 2026 ReelFire.ai. All rights reserved.</p>
@@ -535,6 +569,11 @@
   </footer>
 
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-  <script src="./script.js"></script>
+  <script>
+    window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+    formspree('initForm', { formElement: '#offer-form', formId: 'mdezzezq' });
+  </script>
+  <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+  <script src="./script.js" defer></script>
 </body>
 </html>
